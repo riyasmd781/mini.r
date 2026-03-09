@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Habit & Mood Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ==================== LOGIN PAGE ==================== -->
+        <div id="loginPage" class="page active">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h1>📚 Daily Tracker</h1>
+                    <p class="subtitle">Track Your Habits & Mood</p>
+                    
+                    <form id="loginForm" class="form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+
+                    <p class="auth-toggle">Don't have an account? <a href="#" onclick="toggleAuth()">Sign up</a></p>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signupBox" class="auth-box hidden">
+                    <h2>Create Account</h2>
+                    <form id="signupForm" class="form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create a password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                    </form>
+                    <p class="auth-toggle"><a href="#" onclick="toggleAuth()">Back to Login</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DASHBOARD PAGE ==================== -->
+        <div id="dashboardPage" class="page">
+            <!-- Navigation -->
+            <nav class="navbar">
+                <div class="nav-content">
+                    <h2 class="nav-title">📚 Daily Tracker</h2>
+                    <div class="nav-right">
+                        <span id="userDisplay" class="user-name"></span>
+                        <button class="btn btn-logout" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="dashboard">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="profile-card">
+                        <div class="avatar">👤</div>
+                        <h3 id="sidebarName"></h3>
+                        <p id="sidebarEmail"></p>
+                    </div>
+
+                    <div class="date-nav">
+                        <button class="btn btn-sm" onclick="previousDay()">← Yesterday</button>
+                        <input type="date" id="selectedDate" class="date-input">
+                        <button class="btn btn-sm" onclick="nextDay()">Tomorrow →</button>
+                        <button class="btn btn-sm btn-primary" onclick="goToday()">Today</button>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="main-content">
+                    <!-- Header -->
+                    <header class="content-header">
+                        <h1>Today's Tracking</h1>
+                        <p id="dateDisplay"></p>
+                    </header>
+
+                    <!-- Mood Section -->
+                    <section class="card mood-section">
+                        <h2>😊 How are you feeling?</h2>
+                        <div class="mood-buttons">
+                            <button class="mood-btn" data-mood="excellent" title="Excellent">😄</button>
+                            <button class="mood-btn" data-mood="good" title="Good">🙂</button>
+                            <button class="mood-btn" data-mood="neutral" title="Neutral">😐</button>
+                            <button class="mood-btn" data-mood="bad" title="Bad">😕</button>
+                            <button class="mood-btn" data-mood="terrible" title="Terrible">😢</button>
+                        </div>
+                        <p id="moodDisplay" class="mood-message"></p>
+                    </section>
+
+                    <!-- Trackers Section -->
+                    <section class="card trackers-section">
+                        <h2>📊 Daily Metrics</h2>
+                        <div class="tracker-grid">
+                            <!-- Steps -->
+                            <div class="tracker-item">
+                                <h3>🚶 Steps</h3>
+                                <div class="input-group">
+                                    <input type="number" id="stepsInput" placeholder="0" min="0">
+                                    <span class="unit">steps</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="stepsProgress" class="progress-fill"></div>
+                                </div>
+                                <p id="stepsText" class="tracker-text">0 / 10000 steps</p>
+                            </div>
+
+                            <!-- Water Intake -->
+                            <div class="tracker-item">
+                                <h3>💧 Water</h3>
+                                <div class="input-group">
+                                    <input type="number" id="waterInput" placeholder="0" min="0" step="0.5">
+                                    <span class="unit">glasses</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="waterProgress" class="progress-fill"></div>
+                                </div>
+                                <p id="waterText" class="tracker-text">0 / 8 glasses</p>
+                            </div>
+
+                            <!-- Calories -->
+                            <div class="tracker-item">
+                                <h3>🔥 Calories</h3>
+                                <div class="input-group">
+                                    <input type="number" id="caloriesInput" placeholder="0" min="0">
+                                    <span class="unit">kcal</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="caloriesProgress" class="progress-fill"></div>
+                                </div>
+                                <p id="caloriesText" class="tracker-text">0 / 500 kcal</p>
+                            </div>
+
+                            <!-- Sleep -->
+                            <div class="tracker-item">
+                                <h3>😴 Sleep</h3>
+                                <div class="input-group">
+                                    <input type="number" id="sleepInput" placeholder="0" min="0" step="0.5">
+                                    <span class="unit">hours</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="sleepProgress" class="progress-fill"></div>
+                                </div>
+                                <p id="sleepText" class="tracker-text">0 / 8 hours</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Habits Section -->
+                    <section class="card habits-section">
+                        <h2>✅ Daily Habits</h2>
+                        
+                        <!-- Habit Search and Add -->
+                        <div class="habit-controls">
+                            <div class="search-box">
+                                <input type="text" id="habitSearch" placeholder="🔍 Search habits..." class="habit-search-input">
+                                <div id="habitSearchResults" class="search-results hidden"></div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" onclick="toggleAddHabitForm()">➕ Add New Habit</button>
+                        </div>
+
+                        <!-- Add Habit Form (Hidden by default) -->
+                        <div id="addHabitForm" class="add-habit-form hidden">
+                            <div class="form-group">
+                                <label for="newHabitInput">Habit Name</label>
+                                <input type="text" id="newHabitInput" placeholder="e.g., Exercise, Read, Meditation" class="habit-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="newHabitCategory">Category</label>
+                                <select id="newHabitCategory" class="habit-select">
+                                    <option value="health">🏃 Health</option>
+                                    <option value="study">📚 Study</option>
+                                    <option value="wellness">🧘 Wellness</option>
+                                    <option value="productivity">⚡ Productivity</option>
+                                    <option value="other">✨ Other</option>
+                                </select>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn btn-primary btn-sm" onclick="addHabit()">Add Habit</button>
+                                <button class="btn btn-secondary btn-sm" onclick="toggleAddHabitForm()">Cancel</button>
+                            </div>
+                        </div>
+
+                        <!-- Daily Habits Checklist -->
+                        <div id="dailyHabitsList" class="habits-checklist">
+                            <!-- Habits will be populated here -->
+                        </div>
+
+                        <!-- Habit Statistics -->
+                        <div id="habitStats" class="habit-stats hidden">
+                            <h3>Habit Completion Today</h3>
+                            <p id="habitCompletion" class="habit-completion-text">0 / 0 habits completed</p>
+                            <div class="habit-progress-bar">
+                                <div id="habitProgressFill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Notes Section -->
+                    <section class="card notes-section">
+                        <h2>📝 Daily Notes</h2>
+                        <textarea id="notesInput" placeholder="How was your day? Any achievements or challenges?" rows="4"></textarea>
+                    </section>
+
+                    <!-- Action Buttons -->
+                    <section class="action-buttons">
+                        <button class="btn btn-primary btn-large" onclick="saveDay()">💾 Save Day</button>
+                        <button class="btn btn-secondary btn-large" onclick="viewStats()">📈 View Stats</button>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <!-- ==================== STATS PAGE ==================== -->
+        <div id="statsPage" class="page">
+            <nav class="navbar">
+                <div class="nav-content">
+                    <h2 class="nav-title">📊 Statistics</h2>
+                    <button class="btn btn-logout" onclick="backToDashboard()">← Back</button>
+                </div>
+            </nav>
+
+            <div class="stats-container">
+                <section class="card">
+                    <h2>📅 Select Date Range</h2>
+                    <div class="stats-date-range">
+                        <div class="form-group">
+                            <label for="statsStartDate">From</label>
+                            <input type="date" id="statsStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="statsEndDate">To</label>
+                            <input type="date" id="statsEndDate">
+                        </div>
+                        <button class="btn btn-primary" onclick="loadStats()">Load Stats</button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>📈 Average Metrics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <h3>🚶 Avg Steps</h3>
+                            <p id="statsSteps" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>💧 Avg Water</h3>
+                            <p id="statsWater" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>🔥 Avg Calories</h3>
+                            <p id="statsCalories" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>😴 Avg Sleep</h3>
+                            <p id="statsSleep" class="stat-number">0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>😊 Mood Distribution</h2>
+                    <div class="mood-stats">
+                        <div class="mood-stat">
+                            <span class="mood-emoji">😄</span>
+                            <span id="moodExcellent" class="mood-count">0</span>
+                        </div>
+                        <div class="mood-stat">
+                            <span class="mood-emoji">🙂</span>
+                            <span id="moodGood" class="mood-count">0</span>
+                        </div>
+                        <div class="mood-stat">
+                            <span class="mood-emoji">😐</span>
+                            <span id="moodNeutral" class="mood-count">0</span>
+                        </div>
+                        <div class="mood-stat">
+                            <span class="mood-emoji">😕</span>
+                            <span id="moodBad" class="mood-count">0</span>
+                        </div>
+                        <div class="mood-stat">
+                            <span class="mood-emoji">😢</span>
+                            <span id="moodTerrible" class="mood-count">0</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

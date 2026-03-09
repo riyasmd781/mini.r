@@ -1,0 +1,20 @@
+{
+  "riyas@gmail.com": {
+    "id": "000001",
+    "name": "riyas",
+    "email": "riyas@gmail.com",
+    "password": "riyas005"
+  },
+  "riyas88@gmail.com": {
+    "id": "000002",
+    "name": "riyasriy",
+    "email": "riyas88@gmail.com",
+    "password": "riyas88"
+  },
+  "kumar@gmail.com": {
+    "id": "000003",
+    "name": "kumar",
+    "email": "kumar@gmail.com",
+    "password": "kumar123"
+  }
+}

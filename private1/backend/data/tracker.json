@@ -1,0 +1,40 @@
+{
+  "000001": {
+    "2026-03-02": {
+      "steps": 5000,
+      "water": 5,
+      "calories": 200,
+      "sleep": 7,
+      "notes": "a normal day",
+      "mood": "good"
+    }
+  },
+  "000002": {
+    "2026-03-09": {
+      "steps": 10000,
+      "water": 5,
+      "calories": 200,
+      "sleep": 4,
+      "notes": "nice day",
+      "mood": "good"
+    },
+    "2026-03-08": {
+      "steps": 1400,
+      "water": 5,
+      "calories": 50,
+      "sleep": 7,
+      "notes": "normal day",
+      "mood": "neutral"
+    }
+  },
+  "000003": {
+    "2026-03-09": {
+      "steps": 0,
+      "water": 0,
+      "calories": 0,
+      "sleep": 0,
+      "notes": "",
+      "mood": null
+    }
+  }
+}
